@@ -11,7 +11,7 @@ and beyond.. including the removal of deprecated functionality
 * remove()
 * insert()
 
-The following methods have changed requirements (make sure you got test cases around the former and expected functionality):
+#### The following methods have changed requirements (make sure you got test cases around the former and expected functionality):
 
 * merge()
   - At least two arguments are now necessary
@@ -42,7 +42,7 @@ The following methods have changed requirements (make sure you got test cases ar
 * nest()
  - Failing tests suggest possible breaks
 
-The following methods are not available anymore and need to be provided in app oder plugin code:
+#### The following methods are not available anymore and need to be provided in app oder plugin code:
 
 * countDim() - You can use [Utility::countDim()](https://github.com/dereuromark/tools/blob/master/Lib/Utility/Utility.php#L450)
 * classicExtract()
