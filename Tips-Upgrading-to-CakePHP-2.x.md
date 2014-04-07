@@ -50,4 +50,4 @@ The following methods are not available anymore and need to be provided in app o
 * enum()
 * pushDiff()
 
-Tip: You could copy-and-paste the old Set class into your app/plugin and remove all methods except for these two to provide a quick way of BC.
+Tip: You could copy-and-paste the old Set class into your app/plugin and remove all methods except for these few to provide a quick way of BC.
