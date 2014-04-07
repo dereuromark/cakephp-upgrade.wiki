@@ -43,8 +43,8 @@ The following methods have changed requirements (make sure you got test cases ar
 
 The following methods are not available anymore and need to be provided in app oder plugin code:
 
+* countDim() - You can use [Utility::countDim()](https://github.com/dereuromark/tools/blob/master/Lib/Utility/Utility.php#L450)
 * classicExtract()
-* countDim()
 * reverse()
 * matches()
 * enum()
