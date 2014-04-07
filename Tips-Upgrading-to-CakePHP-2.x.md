@@ -1,7 +1,8 @@
 and beyond.. including the removal of deprecated functionality
 
 ### Set => Hash
-The following methods are 1:1 the same and can just be replaced:
+
+#### The following methods are 1:1 the same and can just be replaced:
 
 * filter()
 * numeric()
