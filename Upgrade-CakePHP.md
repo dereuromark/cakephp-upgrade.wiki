@@ -1,0 +1,1 @@
+[Tips Upgrading to current 2.x stable](https://github.com/dereuromark/upgrade/wiki/Tips-Upgrading-to-CakePHP-2.x)
