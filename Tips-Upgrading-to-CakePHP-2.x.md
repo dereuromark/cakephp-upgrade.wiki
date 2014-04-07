@@ -1,1 +1,51 @@
 ### Set => Hash
+The following methods are 1:1 the same and can just be replaced:
+
+* filter()
+* numeric()
+* flatten()
+* expand()
+* remove()
+* insert()
+
+The following methods have changed requirements (make sure you got test cases around the former and expected functionality):
+
+* merge()
+  - At least two arguments are now necessary
+  - Strings are not allowed anymore (arguments must be arrays)
+* extract()
+  - Param order is now `extract($data, $path)` (switched).
+  - Path syntax for `/Foo/bar` is now `{n}.Foo.bar`, etc
+  - The highest risk of breaks due to a completely different (but now more consistent) access
+* apply()
+  - `apply($path, $data, $callback, $options = array())` is now `apply(array $data, $path, $function)` and suggests possible breaks due to different method signatures on top.
+* check()
+  - Failing tests around empty arrays (`Hash::check($set, array())`) suggest possible breaks
+* sort()
+  - Failing tests around `sort($a, '{n}.{n}', 'asc');` suggest possible breaks
+* combine()
+  - Failing tests suggest possible breaks
+* format()
+  - `format($data, $format, $keys)` is now `format(array $data, array $paths, $format)`.
+    So param 2 and 3 have been switched pretty much.
+* Failing tests in `testWritingWithFunkyKeys()` suggest possible breaks around insert()/extract()/remove()/check() combinations
+* combine()
+ - First param must always be an array now.
+* map()
+  - Always expects a second param now
+  - Quite a different method signature / API suggest possible breaks
+* normalize()
+  - A different method signature / API suggests possible breaks
+* nest()
+ - Failing tests suggest possible breaks
+
+The following methods are not available anymore and need to be provided in app oder plugin code:
+
+* classicExtract()
+* countDim()
+* reverse()
+* matches()
+* enum()
+* pushDiff()
+
+Tip: You could copy-and-paste the old Set class into your app/plugin and remove all methods except for these two to provide a quick way of BC.
