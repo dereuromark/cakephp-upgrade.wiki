@@ -54,3 +54,14 @@ They now need to be provided in app oder plugin code
 * pushDiff()
 
 Tip: You could copy-and-paste the old Set class into your app/plugin and remove all methods except for these few to provide a quick way of BC.
+
+
+### Model::save()
+```php
+// Cake2
+public function save($data = null, $validate = true, $fieldList = array()) {}
+// Cake3
+public function save(EntityInterface $entity, array $options = []) {}
+```
+The $validate/$fieldList param combination is already deprecated in 2.x and can be replaced by a simple array that looks just like the Cake3 way.
+So you can replace any `save($data, $trueFalse, $fieldList)` already by `save($data, array('validate' => $trueFalse, 'fieldList' => $fieldList)` and save yourself the trouble later.
