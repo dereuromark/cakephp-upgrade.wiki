@@ -65,3 +65,12 @@ public function save(EntityInterface $entity, array $options = []) {}
 ```
 The $validate/$fieldList param combination is already deprecated in 2.x and can be replaced by a simple array that looks just like the Cake3 way.
 So you can replace any `save($data, $trueFalse, $fieldList)` already by `save($data, array('validate' => $trueFalse, 'fieldList' => $fieldList)` and save yourself the trouble later.
+
+
+### Debug mode
+`Configure::write('debug', $bool)` does not support 0/1/2 anymore in CakePHP3.0.
+Make sure you are not using strict checks here in 2.x where possible - then it will be flawlessly upgradable:
+```php
+if (Configure::read('debug')) {}
+if (!Configure::read('debug')) {}
+```
