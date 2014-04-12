@@ -68,7 +68,7 @@ So you can replace any `save($data, $trueFalse, $fieldList)` already by `save($d
 
 ### FormHelper
 
-- 3.0: end() can no longer make buttons. You should create buttons with button() or submit().
+- 3.0: `end() can no longer make buttons. You should create buttons with button() or submit()`.
   So it is best to already do that for your 2.x code right away. Keeping end() empty makes the upgrade smoother.
 
 ### Debug mode
