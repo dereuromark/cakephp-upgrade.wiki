@@ -75,6 +75,9 @@ So you can replace any `save($data, $trueFalse, $fieldList)` already by `save($d
 - 3.0: `end() can no longer make buttons. You should create buttons with button() or submit()`.
   So it is best to already do that for your 2.x code right away. Keeping end() empty makes the upgrade smoother.
 
+### NumberHelper
+- Always use `NumberHelper::format()` with `$options` as an array (no int/bool/string shortcuts).
+
 ### Debug mode
 `Configure::write('debug', $bool)` does not support 0/1/2 anymore in CakePHP3.0.
 Make sure you are not using strict checks here in 2.x where possible - then it will be flawlessly upgradable:
