@@ -81,6 +81,13 @@ So you can replace any `save($data, $trueFalse, $fieldList)` already by `save($d
 ### CakeTime / TimeHelper
 - Always use `timeAgoInWords()` with `$options` as an array.
 
+### HtmlHelper
+Simplify the usage of css() to always use `$options` as an array and as 2nd param:
+```php
+echo $this->Html->css($script, $options);
+```
+Some older scripts might still use the deprecated `$this->Html->css($script, null, $options);` etc.
+
 ### Xml
 - 3.0: `Xml::build() now requires $options to be an array`.
   So it is best to already do that for your 2.x code right away.
