@@ -2,6 +2,7 @@ and beyond.. including the removal of deprecated functionality.
 
 The following can be taken into consideration for 2.x development. It outlines the deprecations (which would still work in 2.x of course) and what the correct future-proof version would be (if applicable).
 So if you already include that now (for free), it will save time and money later (not so free).
+Often times the new functionality is also less error-prone.
 
 ### Set => Hash
 
