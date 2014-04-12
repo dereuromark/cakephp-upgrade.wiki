@@ -86,7 +86,7 @@ Simplify the usage of css() to always use `$options` as an array and as 2nd para
 ```php
 echo $this->Html->css($script, $options);
 ```
-Some older scripts might still use the deprecated `$this->Html->css($script, null, $options);` etc.
+Some older scripts might still use the deprecated `$this->Html->css($script, $rel, $options);` etc.
 
 ### Xml
 - 3.0: `Xml::build() now requires $options to be an array`.
