@@ -1,5 +1,9 @@
 Some personal upgrading keynotes
 
+### General
+- namespace `App` = "src", `Test` = "tests" root folders
+- App::uses() now use statements (alphabetical order!)
+
 ### Config
 - All one app.php config basically, which is nice.
 
@@ -34,3 +38,6 @@ Some personal upgrading keynotes
 ### Console
 - Shells are easier to construct and work with or mock - `__construct(ConsoleIo $io = null)`
 - $this->_io->overwrite() can be nice for progress bars (only for Unix though AFAIK)
+
+### Test
+- tests are now in subfolder TestCase inside "tests"/"Test"
