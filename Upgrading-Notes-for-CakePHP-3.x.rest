@@ -1,0 +1,36 @@
+Some personal upgrading keynotes
+
+### Config
+- All one app.php config basically, which is nice.
+
+
+### Model
+- Tables are plural (ArticlesTable), Entities singular and unfortunately still without prefix (Article) 
+- Model::exists($id) is now basically Table::get($id)
+- Model::hasAny(array $conditions) is now Table::exists(array $conditions)
+- All relations and behaviors are dynamically added via `public function initialize(array $config) {}`
+- Custom finders need a Query (additional find() before): 
+  `$this->Foo->find()->find('slugged', [...])->first()`
+- No beforeValidate / beforeSave distinction anymore ?
+
+
+#### Behavior
+- protected $_table can provide methods with the object, no need to pass it through parameters
+- To get schema data you used to use `$Model->schema('fieldname')`, now you can use `$this->_table->schema()->column('fieldname')`
+- Since `settings` are now `config`, default configs are now `$this->_defaultConfig` and flat (without any alias).
+
+### Controller
+
+#### Component
+- All `settings` and attributes are now `config` array.
+
+### View
+- ctp templates are now in Template, only "real" classes like RssView or SomeHelper stay in View.
+
+#### FormHelper
+- create() now needs an entity passed for automagic schema-field-mapping.
+- templates are used to define output/markup
+
+### Console
+- Shells are easier to construct and work with or mock - `__construct(ConsoleIo $io = null)`
+- $this->_io->overwrite() can be nice for progress bars (only for Unix though AFAIK)
