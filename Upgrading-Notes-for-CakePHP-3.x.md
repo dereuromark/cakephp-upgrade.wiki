@@ -16,7 +16,7 @@ Some personal upgrading keynotes
 - Custom finders need a Query (additional find() before): 
   `$this->Foo->find()->find('slugged', [...])->first()`
 - No beforeValidate / beforeSave distinction anymore ?
-
+- No virtual fields anymore. Either [virtual properties](http://book.cakephp.org/3.0/en/orm/entities.html#creating-virtual-properties) or custom finders etc ?
 
 #### Behavior
 - protected $_table can provide methods with the object, no need to pass it through parameters
