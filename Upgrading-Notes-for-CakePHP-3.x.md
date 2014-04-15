@@ -13,7 +13,7 @@ Some personal upgrading keynotes
 - Tables are plural (ArticlesTable), Entities singular and unfortunately still without prefix (Article) 
 - Model::exists($id) is now basically Table::get($id)
 - Model::hasAny(array $conditions) is now Table::exists(array $conditions)
-- All relations and behaviors are dynamically added via `public function initialize(array $config) {}`
+- All relations and behaviors are dynamically added via `initialize()`
 - Custom finders need a Query (additional find() before): 
   `$this->Foo->find()->find('slugged', [...])->first()`
 - No beforeValidate / beforeSave distinction anymore ?
