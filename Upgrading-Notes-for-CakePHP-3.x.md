@@ -38,7 +38,7 @@ Some personal upgrading keynotes
 
 ### Console
 - Shells are easier to construct and work with or mock - `__construct(ConsoleIo $io = null)`
-- $this->_io->overwrite() can be nice for progress bars (only for Unix though AFAIK)
+- $this->_io->overwrite() can be nice for progress bars (careful that no newlines are outputted, then it works for all OS)
 
 ### Test
 - tests are now in subfolder TestCase inside "tests"/"Test"
