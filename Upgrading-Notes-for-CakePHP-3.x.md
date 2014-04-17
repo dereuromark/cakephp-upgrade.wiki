@@ -31,6 +31,7 @@ Some personal upgrading keynotes
 
 ### View
 - ctp templates are now in Template, only "real" classes like RssView or SomeHelper stay in View.
+- You can use [Cells](https://github.com/cakephp/cakephp/pull/3216) now (requestAction is the devil and should not be used anymore if you ever went down that path).
 
 #### FormHelper
 - create() now needs an entity passed for automagic schema-field-mapping.
