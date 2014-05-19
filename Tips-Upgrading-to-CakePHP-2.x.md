@@ -83,6 +83,7 @@ This method will not be available anymore in 3.x. You need to then either wrap i
 
 ### CakeTime / TimeHelper
 - Always use `timeAgoInWords()` with `$options` as an array.
+- Since 3.x internally uses [Carbon](https://github.com/briannesbitt/Carbon), you can already start using it in 2.x projects, as well.
 
 ### HtmlHelper
 Simplify the usage of css() to always use `$options` as an array and as 2nd param:
@@ -94,6 +95,10 @@ Some older scripts might still use the deprecated `$this->Html->css($script, $re
 ### Xml
 - 3.0: `Xml::build() now requires $options to be an array`.
   So it is best to already do that for your 2.x code right away.
+
+### Request
+- Cake3.x uses "mobiledetect/mobiledetectlib" internally - so it might make sense to start
+using that for 2.x, as well, if such functionality beyond the core code is required.
 
 ### Debug mode
 `Configure::write('debug', $bool)` does not support 0/1/2 anymore in CakePHP3.0.
