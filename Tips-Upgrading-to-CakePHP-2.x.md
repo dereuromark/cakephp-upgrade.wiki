@@ -70,6 +70,9 @@ public function save(EntityInterface $entity, array $options = []) {}
 The $validate/$fieldList param combination is already deprecated in 2.x and can be replaced by a simple array that looks just like the Cake3 way.
 So you can replace any `save($data, $trueFalse, $fieldList)` already by `save($data, array('validate' => $trueFalse, 'fieldList' => $fieldList)` and save yourself the trouble later.
 
+### Model::saveField()
+This method will not be available anymore in 3.x. You need to then either wrap it yourself or use save() directly. I already start to not use it anymore in 2.x.
+
 ### FormHelper
 
 - 3.0: `end() can no longer make buttons. You should create buttons with button() or submit()`.
