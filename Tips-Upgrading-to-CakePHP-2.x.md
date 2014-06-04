@@ -73,6 +73,10 @@ So you can replace any `save($data, $trueFalse, $fieldList)` already by `save($d
 ### Model::saveField()
 This method will not be available anymore in 3.x. You need to then either wrap it yourself or use save() directly. I already start to not use it anymore in 2.x.
 
+### Model::field()
+This method will not be available anymore in 3.x. You can load a partially populated entity instead.
+
+
 ### FormHelper
 
 - 3.0: `end() can no longer make buttons. You should create buttons with button() or submit()`.
