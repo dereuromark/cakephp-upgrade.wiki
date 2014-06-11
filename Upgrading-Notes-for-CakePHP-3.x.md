@@ -41,5 +41,8 @@ Some personal upgrading keynotes
 - Shells are easier to construct and work with or mock - `__construct(ConsoleIo $io = null)`
 - $this->_io->overwrite() can be nice for progress bars (careful that no newlines are outputted, then it works for all OS)
 
+### Routing
+Default routes should be avoided in favor of custom written ones. ``InflectedRoute`` class will need to be used for BC if lowercase controller names are necessary/desired.
+
 ### Test
 - tests are now in subfolder TestCase inside "tests"/"Test"
