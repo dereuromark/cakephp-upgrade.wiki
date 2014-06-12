@@ -76,6 +76,12 @@ This method will not be available anymore in 3.x. You need to then either wrap i
 ### Model::field()
 This method will not be available anymore in 3.x. You can load a partially populated entity instead.
 
+### ->id
+Try to avoid using `$Model->id = ...` + `$Model->save()` or on of the above.
+This is not future proof either and looks a bit off in 2.x.
+It's better to include the id in the array data to pass to save():
+
+    $Model->save(array('id' => 1, 'name' => 'foo'));
 
 ### FormHelper
 
