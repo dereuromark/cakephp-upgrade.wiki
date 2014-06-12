@@ -77,11 +77,16 @@ This method will not be available anymore in 3.x. You need to then either wrap i
 This method will not be available anymore in 3.x. You can load a partially populated entity instead.
 
 ### ->id
-Try to avoid using `$Model->id = ...` + `$Model->save()` or on of the above.
-This is not future proof either and looks a bit off in 2.x.
+Try to avoid using `$Model->id = ...` + `$Model->save()` or `$Model->saveField()` etc.
+This is not future proof either and looks a bit off in 2.x without entities.
 It's better to include the id in the array data to pass to save():
 
     $Model->save(array('id' => 1, 'name' => 'foo'));
+
+For reading the last stored id, it's fine to use it, though:
+
+    $Model->save($data);
+    $id = $Model->id;
 
 ### FormHelper
 
