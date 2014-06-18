@@ -52,5 +52,9 @@ in the templates.
 ### Routing
 Default routes should be avoided in favor of custom written ones. ``InflectedRoute`` class will need to be used for BC if lowercase controller names are necessary/desired.
 
+So all links generated in the controller or view layer also need to be properly cased now:
+
+    $this->Html->url(array('plugin' => 'Install', 'controller' => 'Install', 'action' => 'index'));
+
 ### Test
 - tests are now in subfolder TestCase inside "tests"/"Test"
