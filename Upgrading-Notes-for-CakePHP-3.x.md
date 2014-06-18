@@ -33,6 +33,14 @@ Some personal upgrading keynotes
 - ctp templates are now in Template, only "real" classes like RssView or SomeHelper stay in View.
 - You can use [Cells](https://github.com/cakephp/cakephp/pull/3216) now (requestAction is the devil and should not be used anymore if you ever went down that path).
 
+#### Using classes in templates
+It's probably best to avoid using `Cake\Utility\Configure::read()`.
+You can probably use `class_alias('Cake\Utility\Configure', 'Conf');` in boostrap and then use
+
+    Conf::read(‘debug’)
+
+in the templates.
+
 #### FormHelper
 - create() now needs an entity passed for automagic schema-field-mapping.
 - templates are used to define output/markup
