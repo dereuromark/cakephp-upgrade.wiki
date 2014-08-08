@@ -2,7 +2,8 @@ Some personal upgrading keynotes
 
 ### General
 - namespace `App` = "src", `Test` = "tests" root folders
-- App::uses() now use statements (alphabetical order!)
+- config, webroot, tmp, etc moved out into root dir
+- App::uses() now `use` statements (alphabetical order!)
 - Carbon instead of DateTime (https://github.com/cakephp/cakephp/pull/3328)
 
 ### Config
