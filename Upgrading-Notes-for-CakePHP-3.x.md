@@ -23,7 +23,7 @@ Some personal upgrading keynotes
 #### Behavior
 - protected $_table (set via constructor) can provide methods with the object, no need to pass it through parameters
 - To get schema data you used to use `$Model->schema('fieldname')`, now you can use `$this->_table->schema()->column('fieldname')`
-- Since `settings` are now `config`, default configs are now `$this->_defaultConfig` and flat (without any alias).
+- Since `settings` are now `_config`, default configs are now `$this->_defaultConfig` and flat (without any alias).
 - Reading them from outside needs `->config()` wrapper access (as they are protected).
 - $Model->alias is now `$this->_table->alias()` then.
 - Make sure you got the right method signatures for callbacks, e.g. `beforeSave(Event $event, Entity $entity, ArrayObject $options)`
@@ -32,7 +32,7 @@ Some personal upgrading keynotes
 ### Controller
 
 #### Component
-- All `settings` and attributes are now `config` array.
+- All `settings` and attributes are now `_config` array - with public config() access.
 
 ### View
 - ctp templates are now in Template, only "real" classes like RssView or SomeHelper stay in View.
@@ -45,6 +45,9 @@ You can probably use `class_alias('Cake\Utility\Configure', 'Conf');` in boostra
     Conf::read(‘debug’)
 
 in the templates.
+
+### Helper
+- All `settings` and attributes are now `_config` array - with public config() access.
 
 #### FormHelper
 - create() now needs an entity passed for automagic schema-field-mapping.
