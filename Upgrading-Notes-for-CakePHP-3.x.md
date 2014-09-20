@@ -27,6 +27,7 @@ Some personal upgrading keynotes
 - Reading them from outside needs `->config()` wrapper access (as they are protected).
 - $Model->alias is now `$this->_table->alias()` then.
 - Make sure you got the right method signatures for callbacks, e.g. `beforeSave(Event $event, Entity $entity, ArrayObject $options)`
+- Make sure you got a `TableRegistry::clear();` in your `tearDown()` method to avoid polluting tests with config settings from previous tests.
 
 ### Controller
 
