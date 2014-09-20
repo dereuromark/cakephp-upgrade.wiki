@@ -21,9 +21,12 @@ Some personal upgrading keynotes
 - No virtual fields anymore. Either [virtual properties](http://book.cakephp.org/3.0/en/orm/entities.html#creating-virtual-properties) or custom finders etc ?
 
 #### Behavior
-- protected $_table can provide methods with the object, no need to pass it through parameters
+- protected $_table (set via constructor) can provide methods with the object, no need to pass it through parameters
 - To get schema data you used to use `$Model->schema('fieldname')`, now you can use `$this->_table->schema()->column('fieldname')`
 - Since `settings` are now `config`, default configs are now `$this->_defaultConfig` and flat (without any alias).
+- Reading them from outside needs `->config()` wrapper access (as they are protected).
+- $Model->alias is now `$this->_table->alias()` then.
+- Make sure you got the right method signatures for callbacks, e.g. `beforeSave(Event $event, Entity $entity, ArrayObject $options)`
 
 ### Controller
 
