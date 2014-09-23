@@ -19,6 +19,7 @@ Some personal upgrading keynotes
   `$this->Foo->find()->find('slugged', [...])->first()`
 - No beforeValidate / beforeSave distinction anymore ?
 - No virtual fields anymore. Either [virtual properties](http://book.cakephp.org/3.0/en/orm/entities.html#creating-virtual-properties) or custom finders etc ?
+- find(list) doesnt have fields key anymore, instead you should use idField and valueField keys.
 
 #### Behavior
 - protected $_table (set via constructor) can provide methods with the object, no need to pass it through parameters
