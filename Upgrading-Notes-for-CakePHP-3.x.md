@@ -2,8 +2,8 @@ Some personal upgrading keynotes
 
 ### General
 - namespace `App` = "src", `Test` = "tests" root folders
-- config, webroot, tmp, etc moved out into root dir
-- App::uses() now `use` statements (alphabetical order!)
+- config, webroot, tmp, logs, etc moved out into root dir
+- App::uses() now `use` statements (alphabetical order would be nice)
 - Carbon instead of DateTime (https://github.com/cakephp/cakephp/pull/3328)
 
 ### Config
@@ -12,14 +12,15 @@ Some personal upgrading keynotes
 
 ### Model
 - Tables are plural (ArticlesTable), Entities singular and unfortunately still without prefix (Article) 
-- Model::exists($id) is now basically Table::get($id)
+- Model::exists($id) or findById() is now basically Table::get($id)
 - Model::hasAny(array $conditions) is now Table::exists(array $conditions)
 - All relations and behaviors are dynamically added via `initialize()`
 - Custom finders need a Query (additional find() before): 
   `$this->Foo->find()->find('slugged', [...])->first()`
-- No beforeValidate / beforeSave distinction anymore ?
+- No afterFilter => use formatResults() or mapReduce()
 - No virtual fields anymore. Either [virtual properties](http://book.cakephp.org/3.0/en/orm/entities.html#creating-virtual-properties) or custom finders etc ?
 - find(list) doesnt have fields key anymore, instead you should use idField and valueField keys.
+- updateAll() and deleteAll() do not join anymore, they can't. Use the QueryBuilder directly.
 
 #### Behavior
 - protected $_table (set via constructor) can provide methods with the object, no need to pass it through parameters
@@ -41,11 +42,18 @@ Some personal upgrading keynotes
 
 #### Using classes in templates
 It's probably best to avoid using `Cake\Utility\Configure::read()`.
-You can probably use `class_alias('Cake\Utility\Configure', 'Conf');` in boostrap and then use
+You can probably use `class_alias('Cake\Utility\Configure', 'Conf');` in bootstrap and then use
 
     Conf::read(‘debug’)
 
 in the templates.
+
+The alternative for (static) access would be to have helpers around all those things,
+so you can easily do
+
+    $this->Configure->read('debug')
+
+Also eases testing/mocking I imagine.
 
 ### Helper
 - All `settings` and attributes are now `_config` array - with public config() access.
@@ -59,11 +67,12 @@ in the templates.
 - $this->_io->overwrite() can be nice for progress bars (careful that no newlines are outputted, then it works for all OS)
 
 ### Routing
-Default routes should be avoided in favor of custom written ones. ``InflectedRoute`` class will need to be used for BC if lowercase controller names are necessary/desired.
+Default routes should be avoided in favor of custom written ones. ``InflectedRoute`` class will need to be used for BC if lowercase controller names are necessary/desired. Otherwise, for new projects, use `Dashed`.
 
 So all links generated in the controller or view layer also need to be properly cased now:
 
     $this->Html->url(array('plugin' => 'Install', 'controller' => 'Install', 'action' => 'index'));
 
 ### Test
-- tests are now in subfolder TestCase inside "tests"/"Test"
+- tests are now in subfolder TestCase inside "tests"/"TestCase"
+- bootstrap.php needed in `/tests`
