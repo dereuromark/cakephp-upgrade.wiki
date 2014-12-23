@@ -123,6 +123,10 @@ if (Configure::read('debug')) {}
 if (!Configure::read('debug')) {}
 ```
 
+### Flash messages
+They will be extracted from the session component/helper in 3.x, so it might make sense to also do that already.
+I wrote a Flash component + helper in my Tools plugin to easily shim that in 2.x
+
 ### View/templates/elements
 In general the view level ctps should have as less static class access as possible. 
 All those should be wrapped via helper wrappers.
