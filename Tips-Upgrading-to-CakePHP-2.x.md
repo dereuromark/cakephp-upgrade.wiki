@@ -133,3 +133,5 @@ All those should be wrapped via helper wrappers.
 Otherwise those view files will need a lot of "use" statements at the top in 3.x - as each of those statements
 only lives in the respective file.
 To avoid that wrapping them via helper makes the access as easy as one was used to in 2.x - doing that already in 2.x will make any transition smoother - and also testing a little bit easier.
+
+An exception might be stuff like Configure::read(), which you can easily keep using `class_alias()` in your bootstrap in 3.x.
