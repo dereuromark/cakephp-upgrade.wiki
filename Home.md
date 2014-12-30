@@ -1,2 +1,2 @@
-* [Tips Upgrading to current 2.x stable](https://github.com/dereuromark/upgrade/wiki/Tips-Upgrading-to-CakePHP-2.x)
-* [Upgrading-Notes-for-CakePHP-3.x](https://github.com/dereuromark/upgrade/wiki/Upgrading-Notes-for-CakePHP-3.x)
+* [Tips Upgrading to current 2.x stable](Tips-Upgrading-to-CakePHP-2.x)
+* [Upgrading-Notes-for-CakePHP-3.x](Upgrading-Notes-for-CakePHP-3.x)
