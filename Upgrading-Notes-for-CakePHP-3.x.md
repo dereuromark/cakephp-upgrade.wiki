@@ -6,6 +6,9 @@ Some personal upgrading keynotes
 - App::uses() now `use` statements (alphabetical order would be nice)
 - Carbon instead of DateTime (https://github.com/cakephp/cakephp/pull/3328)
 
+### Locale
+- `APP/Locale/deu/LC_MESSAGES/default.po` is now `src/Locale/de/default.po`
+
 ### Config
 - All one app.php config basically, which is nice.
 - Use `'quoteIdentifiers' => true` for your Datasources setup if your tables contain reserved keywords for field names such as "index". I currently have it in as default (already enough other issues to figure out) - not sure how much slower it is compared to not quoting..
