@@ -88,6 +88,11 @@ For reading the last stored id, it's fine to use it, though:
     $Model->save($data);
     $id = $Model->id;
 
+### recursive
+Drop all `recursive` usage in your whole app and set it to -1 in your AppModel.
+Then use `contain` and the Containable behavior to opt-in all required models.
+This will make the ugprade process to 3.x way easier.
+
 ### FormHelper
 
 - 3.0: `end() can no longer make buttons. You should create buttons with button() or submit()`.
