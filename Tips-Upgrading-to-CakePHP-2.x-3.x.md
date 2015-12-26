@@ -140,3 +140,6 @@ only lives in the respective file.
 To avoid that wrapping them via helper makes the access as easy as one was used to in 2.x - doing that already in 2.x will make any transition smoother - and also testing a little bit easier.
 
 An exception might be stuff like Configure::read(), which you can easily keep using `class_alias()` in your bootstrap in 3.x.
+
+### App::uses()
+Make sure you move all those calls to the top of the file. They should be the very first thing, as only the (future) namespace may top them.
