@@ -15,7 +15,7 @@ Some personal upgrading keynotes
 
 ### Model
 - Tables are plural (ArticlesTable), Entities singular and unfortunately still without prefix (Article) 
-- Model::exists($id) or findById() is now basically Table::get($id)
+- Model::read() or findById() is now basically Table::get($id)
 - Model::hasAny(array $conditions) is now Table::exists(array $conditions)
 - All relations and behaviors are dynamically added via `initialize()`
 - Custom finders need a Query (additional find() before): 
