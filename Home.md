@@ -13,3 +13,6 @@ It should still be a fully functional up to date CakePHP 2.x app.
 Now the fun part:
 * Adjust composer and libs
 * Run the [Upgrade app](https://github.com/dereuromark/upgrade) (Yes, I have an enhanced version of it).
+
+Now manually adjust all broken pieces until the website and the tests are OK again.
+Then you can (but don't have to - no hurries) start to slowly remove/replace shim functionality.
