@@ -42,7 +42,7 @@ if (!empty($array)) {
     $query->where('field IN' => $array);
 }
 
-// If required condition (we do not want to use IS NULL either because that can result in false positives)
+// If required condition
 if (!empty($array)) {
     $query->where('field IN' => $array);
 } else {
