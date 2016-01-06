@@ -30,8 +30,8 @@ Careful with migration 2.x conditions to 3.x ones. This can get ugly pretty fast
 
 | Condition 2.x | Result 2.x | Result 3.x | Condition 3.x fixed | Result 3.x fixed |
 |---|---|---|---|---|
-| `'field' => ['a', 'b']` | `field IN ('aaa', 'bbb')` | **Exception** | `'field IN' => ['a', 'b']` | *same* |
-| `'field' => ['a']` | `field = ('aaa')` | **Exception** | `'field IN' => ['a']` | `field IN ('aaa')` |
+| `'field' => ['a', 'b']` | `field IN ('a', 'b')` | **Exception** | `'field IN' => ['a', 'b']` | *same* |
+| `'field' => ['a']` | `field = ('a')` | **Exception** | `'field IN' => ['a']` | `field IN ('a')` |
 | `'field' => []` | `field IS NULL` | **Exception** | `'field IS' => null` or `'1!=1'` | `field IS NULL` or `1!=1` | 
 
 The last one has an important side-effect: You can not just change every `'field' => $array` and add `IN`.
