@@ -22,8 +22,19 @@ Some personal upgrading keynotes
   `$this->Foo->find()->find('slugged', [...])->first()`
 - No afterFilter => use formatResults() or mapReduce()
 - No virtual fields anymore. Either [virtual properties](http://book.cakephp.org/3.0/en/orm/entities.html#creating-virtual-properties) or custom finders etc ?
-- find(list) doesnt have fields key anymore, instead you should use idField and valueField keys.
+- find(list) doesn't have fields key anymore, instead you should use idField and valueField keys.
 - updateAll() and deleteAll() do not join anymore, they can't. Use the QueryBuilder directly.
+
+### Query Conditions
+Careful with migration 2.x conditions to 3.x ones. This can get ugly pretty fast, especially around `IN / NOT IN`.
+
+| Condition 2.x | Result 2.x | Result 3.x | Condition 3.x fixed | Result 3.x fixed |
+|---|---|---|---|---|
+| `'field' => ['a', 'b']` | `field IN ('aaa', 'bbb')` | **Exception** | `'field IN' => ['a', 'b']` | *same* |
+| `'field' => ['a']` | `field = ('aaa')` | **Exception** | `'field IN' => ['a']` | `field IN ('aaa')` |
+| `'field' => []` | `field IS NULL` | **Exception** | `'field IS' => null` or `'1!=1'` | `field IS NULL` or `1!=1` | 
+
+So in case you got any `'field' => $array` there in your conditions better be sure you know what the desired query is, and modify it accordingly.
 
 #### Behavior
 - protected $_table (set via constructor) can provide methods with the object, no need to pass it through parameters
