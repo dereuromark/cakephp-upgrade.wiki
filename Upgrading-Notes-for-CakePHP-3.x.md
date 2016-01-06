@@ -35,7 +35,7 @@ Careful with migration 2.x conditions to 3.x ones. This can get ugly pretty fast
 | `'field' => []` | `field IS NULL` | **Exception** | `'field IS' => null` or `'1!=1'` | `field IS NULL` or `1!=1` | 
 
 The last one has an important side-effect: You can not just change every `'field' => $array` and add `IN`.
-If the empty **could be empty** you will generate an invalid query now, which I find a huge downside to the 3.x ORM handling comparing to 2.x. You always need to have a switch like this then:
+If `$array` **could be empty** you will generate an invalid query now, which I find a huge downside to the 3.x ORM handling comparing to 2.x. You always need to have a switch like this then:
 ```php
 // If optional condition
 if (!empty($array)) {
