@@ -34,6 +34,24 @@ Careful with migration 2.x conditions to 3.x ones. This can get ugly pretty fast
 | `'field' => ['a']` | `field = ('aaa')` | **Exception** | `'field IN' => ['a']` | `field IN ('aaa')` |
 | `'field' => []` | `field IS NULL` | **Exception** | `'field IS' => null` or `'1!=1'` | `field IS NULL` or `1!=1` | 
 
+The last one has an important side-effect: You can not just change every `'field' => $array` and add `IN`.
+If the empty **could be empty** you will generate an invalid query now, which I find a huge downside to the 3.x ORM handling comparing to 2.x. You always need to have a switch like this then:
+```php
+// If optional condition
+if (!empty($array)) {
+    $query->where('field IN' => $array);
+}
+
+// If required condition (we do not want to use IS NULL either because that can result in false positives)
+if (!empty($array)) {
+    $query->where('field IN' => $array);
+} else {
+    $query->where('field IS' => null); // Does allow NULL values (as in 2.x)
+    // OR
+    $query->where('1!=1'); // Does not allow NULL values (more correct?)
+}
+```
+
 So in case you got any `'field' => $array` there in your conditions better be sure you know what the desired query is, and modify it accordingly.
 
 #### Behavior
