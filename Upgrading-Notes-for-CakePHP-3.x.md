@@ -54,6 +54,40 @@ if (!empty($array)) {
 
 So in case you got any `'field' => $array` there in your conditions better be sure you know what the desired query is, and modify it accordingly.
 
+To complete the list, here the `NOT IN` case:
+
+| Condition 2.x | Result 2.x | Result 3.x | Condition 3.x fixed | Result 3.x fixed |
+|---|---|---|---|---|
+| `'NOT' => ['field' => ['a', 'b']]` | `NOT (field IN ('a', 'b'))` | **Exception** | `'field NOT IN' => ['a', 'b']` | `field NOT IN ('a', 'b')` |
+| `'NOT' => ['field' => ['a']]` | `NOT (field = ('a'))` | **Exception** | `'field NOT IN' => ['a']` | `field NOT IN ('a')` |
+| `'NOT' => ['field' => []]` | `NOT (field IS NULL)` | **Exception** | `'field IS NOT' => null` or `'1=1'` | `field IS NOT NULL` or `1=1` | 
+
+When trying to make 2.x more 3.x, this happens:
+
+| Condition 2.x | Result 2.x | Result 3.x |
+|---|---|---|---|
+| `'field IN' => ['a', 'b']]` | `field IN ('a', 'b')` | *same* |
+| `'field IN' => ['a']]` | **Bug/broken** | `field IN ('a')` |
+| `'field IN' => []]` | `field IS NULL` | **Exception** |
+| `'field NOT IN' => ['a', 'b']]` | `field NOT IN ('a', 'b')` | *same* |
+| `'field NOT IN' => ['a']]` | **Bug/broken** | `field NOT IN ('a')` |
+| `'field NOT IN' => []]` | `field IS NOT NULL` | **Exception** |
+
+The exceptions in 3.x I find highly problematic as it now requires a lot of additional application code before a condition can be formed.
+
+So if you want to use the Shim plugin functionality to assert expected behavior without exceptions, use arrayCondition() or arrayConditionArray() as outlined:
+
+| Condition 3.x shim fixed | Result 3.x shim fixed | Alternatively $query + arrayCondition() |
+|---|---|---|
+| `->where($this->arrayConditionsArray('field', ['a', 'b'])` | `field IN ('a', 'b')` | `$this->arrayCondition($query, 'field', ['a', 'b'])` |
+| `->where($this->arrayConditionsArray('field', ['a'])` | `field IN ('a')` | `$this->arrayCondition($query, 'field', ['a')` |
+| `->where($this->arrayConditionsArray('field', [])` | `1!=1` | `$this->arrayCondition($query, 'field', [])` |
+| `->where($this->arrayConditionsArray('field NOT', ['a', 'b'])` | `field NOT IN ('a', 'b')` | `$this->arrayCondition($query, 'field NOT', ['a', 'b'])` |
+| `->where($this->arrayConditionsArray('field NOT', ['a'])` | `field NOT IN ('a')` | `$this->arrayCondition($query, 'field NOT', ['a'])` |
+| `->where($this->arrayConditionsArray('field NOT', [])` | `1=1` | `$this->arrayCondition($query, 'field NOT', [])` |
+
+
+
 #### Behavior
 - protected $_table (set via constructor) can provide methods with the object, no need to pass it through parameters
 - To get schema data you used to use `$Model->schema('fieldname')`, now you can use `$this->_table->schema()->column('fieldname')`
