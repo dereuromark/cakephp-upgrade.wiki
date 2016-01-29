@@ -75,6 +75,8 @@ When trying to make 2.x more 3.x, this happens:
 
 The exceptions in 3.x I find highly problematic as it now requires a lot of additional application code before a condition can be formed.
 
+Note that the bug/broken 2.x code has been fixed in [#8125](https://github.com/cakephp/cakephp/pull/8125).
+
 So if you want to use the Shim plugin functionality to assert expected behavior without exceptions, use arrayCondition() or arrayConditionArray() as outlined:
 
 | Condition 3.x shim fixed | Result 3.x shim fixed | Alternatively $query + arrayCondition() |
