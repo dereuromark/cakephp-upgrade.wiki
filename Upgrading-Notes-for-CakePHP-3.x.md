@@ -139,7 +139,7 @@ Default routes should be avoided in favor of custom written ones. ``InflectedRou
 
 So all links generated in the controller or view layer also need to be properly cased now:
 
-    $this->Html->url(array('plugin' => 'Install', 'controller' => 'Install', 'action' => 'index'));
+    $this->Url->build(array('plugin' => 'Install', 'controller' => 'Install', 'action' => 'index'));
 
 ### Test
 - tests are now in subfolder TestCase inside "tests"/"TestCase"
