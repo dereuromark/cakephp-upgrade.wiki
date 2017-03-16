@@ -65,7 +65,7 @@ To complete the list, here the `NOT IN` case:
 When trying to make 2.x more 3.x, this happens:
 
 | Condition 2.x | Result 2.x | Result 3.x |
-|---|---|---|---|
+|---|---|---|
 | `'field IN' => ['a', 'b']]` | `field IN ('a', 'b')` | *same* |
 | `'field IN' => ['a']]` | **Bug/broken** | `field IN ('a')` |
 | `'field IN' => []]` | `field IS NULL` | **Exception** |
